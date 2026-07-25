@@ -1,6 +1,6 @@
 # memo_persistente
 
-![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-red)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Type](https://img.shields.io/badge/type-Claude%20Code%20Skill-blue)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 ![Language](https://img.shields.io/badge/lang-pt--br%20%2F%20en-lightgrey)
@@ -59,7 +59,7 @@ Ignorar essa distinção é o erro mais caro: ou acumula lixo em memória duráv
 
 ### Licença
 
-[PolyForm-Noncommercial-1.0.0](LICENSE) — uso, modificação e compartilhamento permitidos para fins não-comerciais. Venda proibida.
+[AGPL-3.0](LICENSE) — uso, modificação e distribuição livres, inclusive comerciais, desde que o código derivado permaneça sob a mesma licença. Uso em rede também obriga a disponibilizar o fonte.
 
 ### Autor
 
@@ -118,7 +118,7 @@ Ignoring this distinction is the most expensive mistake: either accumulates nois
 
 ### License
 
-[PolyForm-Noncommercial-1.0.0](LICENSE) — use, modification, and sharing permitted for noncommercial purposes. Sale prohibited.
+[AGPL-3.0](LICENSE) — use, modification, and distribution are free, including commercially, provided derivative code stays under the same license. Network use also requires making the source available.
 
 ### Author
 
