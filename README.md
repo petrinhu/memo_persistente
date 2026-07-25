@@ -17,7 +17,7 @@ Skill do Claude Code que congela o estado da sessão atual em memória persisten
 ```bash
 mkdir -p ~/.claude/skills
 cd ~/.claude/skills
-git clone https://codeberg.org/petrinhu/memo_persistente.git
+git clone https://github.com/petrinhu/memo_persistente.git
 ```
 
 Auto-discovered pelo Claude Code. Trigger automático em frases como "salvar contexto", "checkpoint", "snapshot da sessão", "vou dar /clear", "vou trocar de modelo", "handoff", "registrar onde paramos".
@@ -76,7 +76,7 @@ Claude Code skill that freezes current session state into persistent memory, so 
 ```bash
 mkdir -p ~/.claude/skills
 cd ~/.claude/skills
-git clone https://codeberg.org/petrinhu/memo_persistente.git
+git clone https://github.com/petrinhu/memo_persistente.git
 ```
 
 Auto-discovered by Claude Code. Auto-triggers on phrases like "save context", "checkpoint", "session snapshot", "going to /clear", "switching model", "handoff", "where we stopped".
