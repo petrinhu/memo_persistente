@@ -19,7 +19,7 @@ Uma sessão tem dois tipos de informação: **fatos estáveis** (válidos por se
 | :--- | :--- | :--- |
 | Fatos estáveis | arquivos tipados `user` / `feedback` / `project` / `reference` | adicionar/atualizar entradas no formato do sistema de auto-memória |
 | Estado efêmero | arquivo único `project_session_atual.md` | **sobrescrever** a cada snapshot |
-| Preferência verdadeiramente cross-project | `~/.claude/CLAUDE.md` | **apêndice** sob seção `## Preferências universais` |
+| Preferência verdadeiramente cross-project | `~/.claude/CLAUDE.md` | **apêndice** sob seção `## Extensible appendix` |
 
 ## Localizar o diretório de memória do projeto
 
@@ -135,10 +135,10 @@ Só escrever em `~/.claude/CLAUDE.md` se o fato é **claramente cross-project**.
 - ❌ Inválido: "migramos o PokemonTCGViewer para C++23" (específico do projeto)
 - ❌ Inválido: "próximo passo é consertar N10" (efêmero)
 
-Se o arquivo não existir, criar com cabeçalho mínimo. Se existir, **apenas acrescentar** linhas novas em seção `## Preferências universais` (criar se não houver). Nunca sobrescrever o que já estiver lá.
+Se o arquivo não existir, criar com cabeçalho mínimo. Se existir, **apenas acrescentar** linhas novas em seção `## Extensible appendix` (criar se não houver). Nunca sobrescrever o que já estiver lá.
 
 ```markdown
-## Preferências universais
+## Extensible appendix
 
 - <preferência cross-project #1>
 - <preferência cross-project #2>

@@ -37,7 +37,7 @@ Uma sessão tem dois tipos de informação:
 |---|---|---|
 | **Fatos estáveis** (válidos por semanas) | arquivos tipados `user` / `feedback` / `project` / `reference` em `~/.claude/projects/<slug>/memory/` | adicionar/atualizar |
 | **Estado efêmero** (onde o trabalho parou *agora*) | arquivo único `project_session_atual.md` | **sobrescrever** a cada snapshot |
-| **Preferência cross-project** | `~/.claude/CLAUDE.md` | apêndice em seção `## Preferências universais` |
+| **Preferência cross-project** | `~/.claude/CLAUDE.md` | apêndice em seção `## Extensible appendix` |
 
 Ignorar essa distinção é o erro mais caro: ou acumula lixo em memória durável, ou perde o fio da meada na retomada.
 
@@ -96,7 +96,7 @@ A session has two kinds of information:
 |---|---|---|
 | **Stable facts** (valid for weeks) | typed files `user` / `feedback` / `project` / `reference` in `~/.claude/projects/<slug>/memory/` | add/update |
 | **Ephemeral state** (where work stopped *right now*) | single file `project_session_atual.md` | **overwrite** every snapshot |
-| **Cross-project preference** | `~/.claude/CLAUDE.md` | append to `## Preferências universais` section |
+| **Cross-project preference** | `~/.claude/CLAUDE.md` | append to `## Extensible appendix` section |
 
 Ignoring this distinction is the most expensive mistake: either accumulates noise in durable memory, or loses the thread on resume.
 
