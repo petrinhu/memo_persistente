@@ -1,6 +1,6 @@
 ---
 name: memo_persistente
-description: Persiste o contexto da sessão em memórias locais (e globais se cross-project) antes de /clear ou troca de modelo Opus ↔ Sonnet, para que uma nova sessão retome o trabalho sem perdas. Use IMEDIATAMENTE quando o usuário invocar /memo_persistente, ou disser "salvar memória", "salvar contexto", "checkpoint", "snapshot da sessão", "vou dar /clear", "vou trocar de modelo", "persistir a sessão", "vou pausar", "continuar depois", "handoff", "registrar onde paramos". Não pedir confirmação — extrair o estado da conversa e escrever os arquivos imediatamente. Sempre preferir esta skill a apenas "anotar" no chat.
+description: Persists session context to local memories (and global ones if cross-project) before /clear or Opus ↔ Sonnet model switch, so new session resumes work without loss. Use IMMEDIATELY when user invokes /memo_persistente or says "salvar memória", "salvar contexto", "checkpoint", "snapshot da sessão", "vou dar /clear", "vou trocar de modelo", "persistir a sessão", "vou pausar", "continuar depois", "handoff", "registrar onde paramos". Do not ask for confirmation; extract conversation state and write files immediately. Always prefer this skill over just "anotar" (jotting notes) in chat. Outputs in pt-br.
 argument-hint: [nota opcional do usuário descrevendo o momento do snapshot]
 allowed-tools: [Read, Write, Edit, Bash, Glob]
 ---
