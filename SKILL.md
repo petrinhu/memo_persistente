@@ -32,7 +32,7 @@ MEM_DIR="$HOME/.claude/projects/$(pwd | sed 's:[/_]:-:g')/memory"
 mkdir -p "$MEM_DIR"
 ```
 
-Sempre confirmar antes de escrever — se o diretório derivado não existir mas outro muito parecido existir em `~/.claude/projects/`, preferir o que já tem conteúdo (`ls ~/.claude/projects/ | grep <palavra-chave>`). Se o diretório já tem arquivos, **ler** `MEMORY.md` antes de escrever — serve para evitar duplicatas e para já saber o que é novidade vs. atualização.
+Verifique o diretório antes de escrever — se o diretório derivado não existir mas outro muito parecido existir em `~/.claude/projects/`, preferir o que já tem conteúdo (`ls ~/.claude/projects/ | grep <palavra-chave>`). Se o diretório já tem arquivos, **ler** `MEMORY.md` antes de escrever — serve para evitar duplicatas e para já saber o que é novidade vs. atualização.
 
 ## Passo a passo
 
@@ -43,7 +43,7 @@ Ler mentalmente toda a conversa ativa e separar em:
 - **Decisões irrevogáveis**: escolhas que já foram feitas e não devem ser rediscutidas (ex.: "migramos para C++23", "PENDENCIAS.md foi apagado"). Destino: `project` se específicas do projeto, `feedback` se revelam preferência.
 - **Arquivos tocados**: lista concreta com caminho + tipo de mudança ("criado", "editado linha X", "deletado"). Destino: snapshot efêmero.
 - **Próximo passo imediato**: a primeira ação que a próxima sessão deve tomar. Precisa ser uma frase imperativa com alvo concreto (arquivo:linha, comando, ou ID da tabela). Destino: snapshot efêmero.
-- **Preferências reveladas**: regras de trabalho explícitas ou implícitas do usuário ("sempre em pt-br", "não amend commits publicados"). Destino: `feedback` se project-scoped, `~/.claude/CLAUDE.md` se cross-project.
+- **Preferências reveladas**: regras de trabalho explícitas ou implícitas do usuário ("sempre em pt-br", "não amend commits publicados"). Destino: `feedback` se project-scoped; se cross-project, o destino do passo 4.
 
 Se algum dos 4 blocos estiver vazio após a varredura, escrever "—" ou "nenhum novo" — não inventar.
 
@@ -84,7 +84,7 @@ type: project
 ---
 
 **Data/hora**: <ISO 8601 resolvido: ex. 2026-04-24T16:45:00-03:00>
-**Modelo que salvou**: <nome + variante: ex. Opus 4.7 (1M context)>
+**Modelo que salvou**: <nome e variante do modelo, como o system prompt da sessão os informa>
 **Nota do usuário**: <conteúdo de $ARGUMENTS ou "—">
 
 ## O que estava sendo feito
@@ -128,9 +128,8 @@ Garantir que `MEMORY.md` tem este arquivo listado como **primeira** linha (prior
 
 ### 4. Memória global (usar com parcimônia)
 
-Só escrever em `~/.claude/CLAUDE.md` se o fato é **claramente cross-project**. Testes de validação:
+Só escrever em `~/.claude/CLAUDE.md` se o fato é **claramente cross-project** e ainda não é regra do usuário. Se o `~/.claude/CLAUDE.md` mandar ordens e regras explícitas do usuário para outro arquivo, siga o que ele diz e não as grave no apêndice. Testes de validação:
 
-- ✅ Válido: "sempre responder em pt-br com acentuação completa" (aplicável em qualquer projeto)
 - ✅ Válido: "prefiro smart pointers em qualquer C++" (se o usuário programa vários projetos C++)
 - ❌ Inválido: "migramos o PokemonTCGViewer para C++23" (específico do projeto)
 - ❌ Inválido: "próximo passo é consertar N10" (efêmero)
@@ -148,7 +147,7 @@ Antes de escrever uma linha, grep por palavras-chave para evitar duplicata.
 
 ### 5. Responder ao usuário — curto
 
-Formato de resposta (≤ 8 linhas):
+Formato de resposta, curto, neste molde:
 
 ```
 Sessão salva.

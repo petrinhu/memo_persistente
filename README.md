@@ -47,7 +47,7 @@ Ignorar essa distinção é o erro mais caro: ou acumula lixo em memória duráv
 2. **Atualiza memórias tipadas** (fatos estáveis): cria/atualiza arquivos `.md` por tipo, mantém `MEMORY.md` como índice.
 3. **Sobrescreve snapshot efêmero** com template: data/hora ISO, modelo, nota do user, objetivo, decisões, próximo passo imediato, plano restante, arquivos tocados, armadilhas, handoff.
 4. **Registra preferências universais** em `~/.claude/CLAUDE.md` (só se realmente cross-project).
-5. **Responde curto** (≤ 8 linhas) confirmando snapshot.
+5. **Responde curto**, no molde da skill, confirmando o snapshot.
 
 ### Anti-patterns evitados
 
@@ -106,7 +106,7 @@ Ignoring this distinction is the most expensive mistake: either accumulates nois
 2. **Updates typed memories** (stable facts): creates/updates `.md` files per type, maintains `MEMORY.md` as index.
 3. **Overwrites ephemeral snapshot** with template: ISO timestamp, model, user note, objective, decisions, immediate next step, remaining plan, touched files, pitfalls, handoff.
 4. **Records universal preferences** in `~/.claude/CLAUDE.md` (only if genuinely cross-project).
-5. **Responds short** (≤ 8 lines) confirming snapshot.
+5. **Responds short**, following the skill's template, confirming the snapshot.
 
 ### Anti-patterns avoided
 
