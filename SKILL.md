@@ -7,49 +7,49 @@ allowed-tools: [Read, Write, Edit, Bash, Glob]
 
 # memo_persistente
 
-Skill para congelar o estado da sessão atual em memória persistente de forma que **qualquer sessão subsequente** — após `/clear`, depois de trocar modelo Opus ↔ Sonnet, ou dias depois com um modelo diferente — consiga retomar o trabalho sem perder contexto.
+Skill that freezes the current session state into persistent memory so that **any subsequent session** (after `/clear`, after switching model Opus ↔ Sonnet, or days later with a different model) can resume the work without losing context.
 
-O usuário pode ter passado uma nota curta via `$ARGUMENTS` descrevendo o momento (ex.: "antes de trocar pra sonnet", "pausando o almoço"). Usar como contexto extra no snapshot, mas não esperar que exista.
+The user may have passed a short note via `$ARGUMENTS` describing the moment (e.g., "antes de trocar pra sonnet", "pausando o almoço"). Use it as extra context in the snapshot, but do not expect it to exist.
 
-## Princípio central
+## Core principle
 
-Uma sessão tem dois tipos de informação: **fatos estáveis** (válidos por semanas) e **estado efêmero** (onde o trabalho parou *agora*). Ignorar essa distinção é o erro mais caro — ou acumula lixo em memória durável, ou perde o fio da meada na retomada. Tratar cada tipo com um destino próprio:
+A session holds two kinds of information: **stable facts** (valid for weeks) and **ephemeral state** (where the work stopped *right now*). Ignoring this distinction is the most expensive mistake: either junk piles up in durable memory, or the thread is lost on resume. Give each kind its own destination:
 
-| Tipo | Destino | Padrão |
+| Kind | Destination | Pattern |
 | :--- | :--- | :--- |
-| Fatos estáveis | arquivos tipados `user` / `feedback` / `project` / `reference` | adicionar/atualizar entradas no formato do sistema de auto-memória |
-| Estado efêmero | arquivo único `project_session_atual.md` | **sobrescrever** a cada snapshot |
-| Preferência verdadeiramente cross-project | `~/.claude/CLAUDE.md` | **apêndice** sob seção `## Extensible appendix` |
+| Stable facts | typed files `user` / `feedback` / `project` / `reference` | add/update entries in the auto-memory system's format |
+| Ephemeral state | single file `project_session_atual.md` | **overwrite** on every snapshot |
+| Truly cross-project preference | `~/.claude/CLAUDE.md` | **append** under the `## Extensible appendix` section |
 
-## Localizar o diretório de memória do projeto
+## Locate the project's memory directory
 
-A memória por projeto vive em `~/.claude/projects/<slug>/memory/` onde `<slug>` é o caminho absoluto do cwd com **ambos** `/` e `_` substituídos por `-` (o `/` inicial também vira `-`). Exemplo: `/home/ana/trab/meu_app` → `-home-ana-trab-meu-app`.
+Per-project memory lives in `~/.claude/projects/<slug>/memory/`, where `<slug>` is the cwd's absolute path with **both** `/` and `_` replaced by `-` (the leading `/` also becomes `-`). Example: `/home/ana/trab/meu_app` → `-home-ana-trab-meu-app`.
 
-Derivar assim:
+Derive it like this:
 
 ```bash
 MEM_DIR="$HOME/.claude/projects/$(pwd | sed 's:[/_]:-:g')/memory"
 mkdir -p "$MEM_DIR"
 ```
 
-Verifique o diretório antes de escrever — se o diretório derivado não existir mas outro muito parecido existir em `~/.claude/projects/`, preferir o que já tem conteúdo (`ls ~/.claude/projects/ | grep <palavra-chave>`). Se o diretório já tem arquivos, **ler** `MEMORY.md` antes de escrever — serve para evitar duplicatas e para já saber o que é novidade vs. atualização.
+Check the directory before writing: if the derived directory does not exist but a very similar one exists in `~/.claude/projects/`, prefer the one that already has content (`ls ~/.claude/projects/ | grep <palavra-chave>`). If the directory already has files, **read** `MEMORY.md` before writing: this avoids duplicates and tells you up front what is new vs. an update.
 
-## Passo a passo
+## Step by step
 
-### 1. Varrer a conversa e extrair 4 blocos
+### 1. Scan the conversation and extract 4 blocks
 
-Ler mentalmente toda a conversa ativa e separar em:
+Mentally read the whole active conversation and split it into:
 
-- **Decisões irrevogáveis**: escolhas que já foram feitas e não devem ser rediscutidas (ex.: "migramos para C++23", "PENDENCIAS.md foi apagado"). Destino: `project` se específicas do projeto, `feedback` se revelam preferência.
-- **Arquivos tocados**: lista concreta com caminho + tipo de mudança ("criado", "editado linha X", "deletado"). Destino: snapshot efêmero.
-- **Próximo passo imediato**: a primeira ação que a próxima sessão deve tomar. Precisa ser uma frase imperativa com alvo concreto (arquivo:linha, comando, ou ID da tabela). Destino: snapshot efêmero.
-- **Preferências reveladas**: regras de trabalho explícitas ou implícitas do usuário ("sempre em pt-br", "não amend commits publicados"). Destino: `feedback` se project-scoped; se cross-project, o destino do passo 4.
+- **Irrevocable decisions**: choices already made that must not be reopened (e.g., "migramos para C++23", "PENDENCIAS.md foi apagado"). Destination: `project` if project-specific, `feedback` if they reveal a preference.
+- **Files touched**: concrete list with path + type of change ("criado", "editado linha X", "deletado"). Destination: ephemeral snapshot.
+- **Immediate next step**: the first action the next session must take. It must be an imperative sentence with a concrete target (file:line, command, or table ID). Destination: ephemeral snapshot.
+- **Revealed preferences**: the user's explicit or implicit work rules ("sempre em pt-br", "não amend commits publicados"). Destination: `feedback` if project-scoped; if cross-project, the destination of step 4.
 
-Se algum dos 4 blocos estiver vazio após a varredura, escrever "—" ou "nenhum novo" — não inventar.
+If any of the 4 blocks is empty after the scan, write "—" or "nenhum novo"; do not invent.
 
-### 2. Atualizar memórias tipadas (fatos estáveis)
+### 2. Update typed memories (stable facts)
 
-Para cada fato estável novo, decidir o tipo e ou **criar novo arquivo** ou **atualizar existente**:
+For each new stable fact, decide the type and either **create a new file** or **update an existing one**:
 
 ```markdown
 ---
@@ -61,20 +61,20 @@ type: user | feedback | project | reference
 <corpo>
 ```
 
-Regras:
-- **Não duplicar** — antes de criar, grep no `MEMORY.md` por palavras-chave do título.
-- **Atualizar em vez de acumular** — se um fato do tipo `project` já existe e mudou, reescrever o arquivo antigo, não criar um paralelo.
-- **Omitir o incerto** — dúvida ≥ 30 % sobre se um fato continuará válido daqui a uma semana → não salvar como estável; mandar pro snapshot efêmero.
+Rules:
+- **Do not duplicate**: before creating, grep `MEMORY.md` for keywords from the title.
+- **Update instead of piling up**: if a fact of type `project` already exists and has changed, rewrite the old file; do not create a parallel one.
+- **Leave out the uncertain**: doubt ≥ 30% about whether a fact will still be valid a week from now → do not save it as stable; send it to the ephemeral snapshot.
 
-Atualizar `MEMORY.md` com uma linha por arquivo no formato:
+Update `MEMORY.md` with one line per file in the format:
 
 ```
 - [Título](arquivo.md) — gancho de uma linha
 ```
 
-### 3. Sobrescrever o snapshot efêmero
+### 3. Overwrite the ephemeral snapshot
 
-Escrever `<MEM_DIR>/project_session_atual.md` com este template exato, preenchendo todos os campos de forma **concreta** (caminhos, linhas, IDs — não abstrações):
+Write `<MEM_DIR>/project_session_atual.md` with this exact template, filling every field **concretely** (paths, lines, IDs, not abstractions):
 
 ```markdown
 ---
@@ -120,21 +120,21 @@ type: project
 <Uma frase dirigida à próxima instância do modelo: "Este snapshot é factual. Leia também `project_estado.md` para o quadro geral e `reference_docs.md` para mapa de arquivos. Depois execute o próximo passo imediato direto — nada do que está acima precisa ser reconfirmado com o usuário.">
 ```
 
-Garantir que `MEMORY.md` tem este arquivo listado como **primeira** linha (prioridade de leitura):
+Make sure `MEMORY.md` lists this file as the **first** line (reading priority):
 
 ```
 - [Snapshot da sessão em andamento](project_session_atual.md) — leia antes de agir em nova sessão
 ```
 
-### 4. Memória global (usar com parcimônia)
+### 4. Global memory (use sparingly)
 
-Só escrever em `~/.claude/CLAUDE.md` se o fato é **claramente cross-project** e ainda não é regra do usuário. Se o `~/.claude/CLAUDE.md` mandar ordens e regras explícitas do usuário para outro arquivo, siga o que ele diz e não as grave no apêndice. Testes de validação:
+Write to `~/.claude/CLAUDE.md` only if the fact is **clearly cross-project** and is not yet a user rule. If `~/.claude/CLAUDE.md` sends the user's explicit orders and rules to another file, follow what it says and do not write them in the appendix. Validation tests:
 
-- ✅ Válido: "prefiro smart pointers em qualquer C++" (se o usuário programa vários projetos C++)
-- ❌ Inválido: "migramos o PokemonTCGViewer para C++23" (específico do projeto)
-- ❌ Inválido: "próximo passo é consertar N10" (efêmero)
+- Valid: "prefiro smart pointers em qualquer C++" (if the user codes in several C++ projects)
+- Invalid: "migramos o PokemonTCGViewer para C++23" (project-specific)
+- Invalid: "próximo passo é consertar N10" (ephemeral)
 
-Se o arquivo não existir, criar com cabeçalho mínimo. Se existir, **apenas acrescentar** linhas novas em seção `## Extensible appendix` (criar se não houver). Nunca sobrescrever o que já estiver lá.
+If the file does not exist, create it with a minimal header. If it exists, **only append** new lines in a `## Extensible appendix` section (create it if missing). Never overwrite what is already there.
 
 ```markdown
 ## Extensible appendix
@@ -143,11 +143,11 @@ Se o arquivo não existir, criar com cabeçalho mínimo. Se existir, **apenas ac
 - <preferência cross-project #2>
 ```
 
-Antes de escrever uma linha, grep por palavras-chave para evitar duplicata.
+Before writing a line, grep for keywords to avoid a duplicate.
 
-### 5. Responder ao usuário — curto
+### 5. Reply to the user, briefly
 
-Formato de resposta, curto, neste molde:
+Reply format, short, following this template:
 
 ```
 Sessão salva.
@@ -165,15 +165,15 @@ Próximo passo registrado: <eco da frase imperativa>
 Pode dar /clear com segurança.
 ```
 
-## Anti-patterns a evitar
+## Anti-patterns to avoid
 
-- **Narrar a conversa** — o snapshot não é log; é briefing. Se o leitor não conseguir executar o próximo passo após ler, o snapshot falhou.
-- **Repetir fatos em múltiplos arquivos** — se já está em `project_estado.md`, basta citar no snapshot, não reescrever.
-- **Salvar segredos** — nunca escrever tokens, senhas, chaves de API em nenhum arquivo de memória.
-- **Inventar certezas** — se a sessão não deixou claro qual é o próximo passo, escrever "próxima sessão deve decidir: X ou Y" em vez de chutar.
-- **Acumular snapshots antigos** — `project_session_atual.md` é sempre sobrescrito. Se o usuário quiser histórico, ele pede explicitamente e aí cria `project_session_YYYYMMDD.md`.
-- **Esquecer a nota do usuário** — se vier algo em `$ARGUMENTS`, incluir literalmente no campo "Nota do usuário" do snapshot.
+- **Narrating the conversation**: the snapshot is not a log; it is a briefing. If the reader cannot carry out the next step after reading it, the snapshot failed.
+- **Repeating facts across multiple files**: if it is already in `project_estado.md`, just cite it in the snapshot; do not rewrite it.
+- **Saving secrets**: never write tokens, passwords or API keys in any memory file.
+- **Inventing certainty**: if the session did not make the next step clear, write "próxima sessão deve decidir: X ou Y" instead of guessing.
+- **Piling up old snapshots**: `project_session_atual.md` is always overwritten. If the user wants history, they ask for it explicitly, and only then is `project_session_YYYYMMDD.md` created.
+- **Forgetting the user's note**: if something comes in `$ARGUMENTS`, include it verbatim in the snapshot's "Nota do usuário" field.
 
-## Por que esta estrutura
+## Why this structure
 
-A separação estável vs. efêmero resolve o problema real: memórias duráveis mal-geridas viram ruído (o modelo futuro lê um monte de coisa irrelevante e ignora o essencial), e anotações efêmeras perdidas viram retrabalho. O snapshot único e sobrescrito força foco — sempre há uma resposta viva para "onde paramos?". As memórias tipadas absorvem aprendizados que sobreviverão. A memória global só recebe o que realmente se aplica fora deste projeto.
+The stable vs. ephemeral split solves the real problem: badly managed durable memories turn into noise (the future model reads a lot of irrelevant material and ignores the essentials), and lost ephemeral notes turn into rework. The single, overwritten snapshot forces focus: there is always a live answer to "where did we stop?". Typed memories absorb lessons that will last. Global memory only receives what truly applies outside this project.
