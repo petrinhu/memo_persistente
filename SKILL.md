@@ -41,11 +41,11 @@ Check the directory before writing: if the derived directory does not exist but 
 Mentally read the whole active conversation and split it into:
 
 - **Irrevocable decisions**: choices already made that must not be reopened (e.g., "migramos para C++23", "PENDENCIAS.md foi apagado"). Destination: `project` if project-specific, `feedback` if they reveal a preference.
-- **Files touched**: concrete list with path + type of change ("criado", "editado linha X", "deletado"). Destination: ephemeral snapshot.
+- **Files touched**: concrete list with path + type of change ("created", "edited line X", "deleted"). Destination: ephemeral snapshot.
 - **Immediate next step**: the first action the next session must take. It must be an imperative sentence with a concrete target (file:line, command, or table ID). Destination: ephemeral snapshot.
 - **Revealed preferences**: the user's explicit or implicit work rules ("sempre em pt-br", "não amend commits publicados"). Destination: `feedback` if project-scoped; if cross-project, the destination of step 4.
 
-If any of the 4 blocks is empty after the scan, write "—" or "nenhum novo"; do not invent.
+If any of the 4 blocks is empty after the scan, write "-" or "nothing new"; do not invent.
 
 ### 2. Update typed memories (stable facts)
 
@@ -53,12 +53,12 @@ For each new stable fact, decide the type and either **create a new file** or **
 
 ```markdown
 ---
-name: <título curto>
-description: <uma linha explicando quando esta memória é relevante>
+name: <short title>
+description: <one line explaining when this memory is relevant>
 type: user | feedback | project | reference
 ---
 
-<corpo>
+<body>
 ```
 
 Rules:
@@ -69,61 +69,63 @@ Rules:
 Update `MEMORY.md` with one line per file in the format:
 
 ```
-- [Título](arquivo.md) — gancho de uma linha
+- [Title](file.md) - one-line hook
 ```
 
 ### 3. Overwrite the ephemeral snapshot
+
+Fill in the snapshot, like the typed memories of step 2 and their `MEMORY.md` lines, in the language L-68 gives the project's memory: English in the harness (`~/.claude`, the bigtech plugin and `claude_configs`), and the language of the project canon in any other project. Keep the template's structure exactly; when that language is not English, translate the headings, the field names, the `name` and `description` values, the phrases this skill tells you to write (such as "nothing new") and the `MEMORY.md` line below.
 
 Write `<MEM_DIR>/project_session_atual.md` with this exact template, filling every field **concretely** (paths, lines, IDs, not abstractions):
 
 ```markdown
 ---
-name: Snapshot da sessão em andamento
-description: Último estado conhecido do trabalho — LEIA ANTES DE AGIR em nova sessão deste projeto
+name: Snapshot of the session in progress
+description: Last known state of the work - READ BEFORE ACTING in a new session of this project
 type: project
 ---
 
-**Data/hora**: <ISO 8601 resolvido: ex. 2026-04-24T16:45:00-03:00>
-**Modelo que salvou**: <nome e variante do modelo, como o system prompt da sessão os informa>
-**Nota do usuário**: <conteúdo de $ARGUMENTS ou "—">
+**Date/time**: <resolved ISO 8601, e.g. 2026-04-24T16:45:00-03:00>
+**Saved by model**: <model name and variant, as the session's system prompt states them>
+**User note**: <content of $ARGUMENTS or "-">
 
-## O que estava sendo feito
+## What was being done
 
-<1–3 parágrafos: objetivo global da sessão e onde está o progresso. Focar em substância — "Fase 3 da refatoração DIP: criando IClienteHttp em dominio/interfaces/" é bom; "melhorando o código" é ruim.>
+<1-3 paragraphs: the session's overall goal and where progress stands. Focus on substance: "Phase 3 of the DIP refactor: creating IClienteHttp in dominio/interfaces/" is good; "improving the code" is bad.>
 
-## Decisões já tomadas nesta sessão
+## Decisions already made in this session
 
-- <bullet com rationale curto: "Manter build_cxx23_strict como canônico — já tem binário estrito compilado; outros eram redundantes">
+- <bullet with a short rationale: "Keep build_cxx23_strict as canonical: it already has a compiled strict binary; the others were redundant">
 
-## Próximo passo imediato
+## Immediate next step
 
-<Uma frase imperativa, executável sem reperguntar: "Abrir src/dominio/interfaces/i_cliente_http.h e declarar a interface com 3 métodos: get(), post(), abort(). Usar como base a API pública atual de ClienteHttp em src/infraestrutura/rede/cliente_http.h:15-40.">
+<One imperative sentence, executable without asking again: "Open src/dominio/interfaces/i_cliente_http.h and declare the interface with 3 methods: get(), post(), abort(). Use the current public API of ClienteHttp in src/infraestrutura/rede/cliente_http.h:15-40 as the base.">
 
-## Plano restante (ordem)
+## Remaining plan (in order)
 
-- [ ] <tarefa acionável sozinha>
-- [ ] <idem>
-- [ ] <idem>
+- [ ] <task actionable on its own>
+- [ ] <ditto>
+- [ ] <ditto>
 
-## Arquivos tocados nesta sessão
+## Files touched in this session
 
-| Arquivo | Mudança |
+| File | Change |
 | :--- | :--- |
-| `<caminho>` | <criado / editado / deletado + breve descrição> |
+| `<path>` | <created / edited / deleted + short description> |
 
-## Armadilhas / "não refaça isso"
+## Pitfalls / "do not redo this"
 
-- <anti-padrões descobertos: "não tentar instalar trivy/grype — estão ausentes do sistema; usar OSV via Python">
+- <anti-patterns found: "do not try to install trivy/grype: they are missing from the system; use OSV via Python">
 
-## Handoff para a próxima sessão
+## Handoff to the next session
 
-<Uma frase dirigida à próxima instância do modelo: "Este snapshot é factual. Leia também `project_estado.md` para o quadro geral e `reference_docs.md` para mapa de arquivos. Depois execute o próximo passo imediato direto — nada do que está acima precisa ser reconfirmado com o usuário.">
+<One sentence addressed to the next instance of the model: "This snapshot is factual. Also read `project_estado.md` for the big picture and `reference_docs.md` for the file map. Then carry out the immediate next step directly: nothing above needs to be reconfirmed with the user.">
 ```
 
-Make sure `MEMORY.md` lists this file as the **first** line (reading priority):
+Make sure `MEMORY.md` lists this file as the **first** line (reading priority), with the snapshot's title; if an index entry already links to `project_session_atual.md`, for example with an older title or in another language, replace that entry instead of adding another:
 
 ```
-- [Snapshot da sessão em andamento](project_session_atual.md) — leia antes de agir em nova sessão
+- [Snapshot of the session in progress](project_session_atual.md) - read before acting in a new session
 ```
 
 ### 4. Global memory (use sparingly)
@@ -139,8 +141,8 @@ If the file does not exist, create it with a minimal header. If it exists, **onl
 ```markdown
 ## Extensible appendix
 
-- <preferência cross-project #1>
-- <preferência cross-project #2>
+- <cross-project preference #1>
+- <cross-project preference #2>
 ```
 
 Before writing a line, grep for keywords to avoid a duplicate.
@@ -170,9 +172,9 @@ Pode dar /clear com segurança.
 - **Narrating the conversation**: the snapshot is not a log; it is a briefing. If the reader cannot carry out the next step after reading it, the snapshot failed.
 - **Repeating facts across multiple files**: if it is already in `project_estado.md`, just cite it in the snapshot; do not rewrite it.
 - **Saving secrets**: never write tokens, passwords or API keys in any memory file.
-- **Inventing certainty**: if the session did not make the next step clear, write "próxima sessão deve decidir: X ou Y" instead of guessing.
+- **Inventing certainty**: if the session did not make the next step clear, write "next session must decide: X or Y" instead of guessing.
 - **Piling up old snapshots**: `project_session_atual.md` is always overwritten. If the user wants history, they ask for it explicitly, and only then is `project_session_YYYYMMDD.md` created.
-- **Forgetting the user's note**: if something comes in `$ARGUMENTS`, include it verbatim in the snapshot's "Nota do usuário" field.
+- **Forgetting the user's note**: if something comes in `$ARGUMENTS`, include it verbatim in the snapshot's "User note" field.
 
 ## Why this structure
 
